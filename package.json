@@ -37,24 +37,24 @@
   },
   "dependencies": {
     "@base-ui/react": "1.9.0",
-    "@better-auth/drizzle-adapter": "1.7.28",
+    "@better-auth/drizzle-adapter": "1.7.29",
     "@fontsource-variable/inter": "5.3.0",
     "@icons-pack/react-simple-icons": "13.16.0",
     "@tanstack/react-query": "5.108.4",
     "@tanstack/react-router": "1.170.46",
     "@tanstack/react-router-ssr-query": "1.167.3",
-    "@tanstack/react-start": "1.169.7",
+    "@tanstack/react-start": "1.170.0",
     "@varlock/vite-integration": "1.5.6",
-    "better-auth": "1.7.28",
+    "better-auth": "1.7.29",
     "class-variance-authority": "0.7.1",
     "cn": "0.5.2",
     "drizzle-orm": "1.0.0-rc.6",
-    "evlog": "2.37.1",
-    "lucide-react": "1.79.0",
-    "postgres": "4.1.1",
+    "evlog": "2.38.0",
+    "lucide-react": "1.84.0",
+    "postgres": "4.2.0",
     "react": "19.3.1",
     "react-dom": "19.3.1",
-    "shadcn": "4.23.0",
+    "shadcn": "4.23.1",
     "varlock": "1.25.0"
   },
   "devDependencies": {
@@ -67,8 +67,8 @@
     "@tanstack/react-devtools": "0.10.15",
     "@tanstack/react-query-devtools": "5.108.4",
     "@tanstack/react-router-devtools": "1.167.4",
-    "@types/node": "26.6.7",
-    "@types/react": "19.3.1",
+    "@types/node": "26.6.11",
+    "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0",
     "@vitejs/plugin-react": "6.3.0",
     "drizzle-kit": "1.0.0-rc.6",
@@ -83,7 +83,7 @@
   "engines": {
     "node": ">=26"
   },
-  "packageManager": "pnpm@12.23.0",
+  "packageManager": "pnpm@12.25.1",
   "generator": "create-cove",
   "intent": {
     "skills": [
