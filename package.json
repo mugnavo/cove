@@ -49,16 +49,16 @@
     "class-variance-authority": "0.7.1",
     "cn": "0.5.2",
     "drizzle-orm": "1.0.0-rc.6",
-    "evlog": "2.38.0",
-    "lucide-react": "1.84.0",
+    "evlog": "2.39.0",
+    "lucide-react": "1.87.0",
     "postgres": "4.2.0",
     "react": "19.3.1",
     "react-dom": "19.3.1",
-    "shadcn": "4.23.1",
+    "shadcn": "4.24.0",
     "varlock": "1.25.0"
   },
   "devDependencies": {
-    "@playwright/test": "1.65.1",
+    "@playwright/test": "1.65.2",
     "@tailwindcss/vite": "4.3.5",
     "@tanstack/devtools-a11y": "0.3.0",
     "@tanstack/devtools-vite": "0.8.7",
@@ -70,7 +70,7 @@
     "@types/node": "26.6.11",
     "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0",
-    "@vitejs/plugin-react": "6.3.0",
+    "@vitejs/plugin-react": "6.3.1",
     "drizzle-kit": "1.0.0-rc.6",
     "nitro": "3.0.261103-rc",
     "oxc-transform-react": "0.158.0",
@@ -83,7 +83,7 @@
   "engines": {
     "node": ">=26"
   },
-  "packageManager": "pnpm@12.25.1",
+  "packageManager": "pnpm@12.26.0",
   "generator": "create-cove",
   "intent": {
     "skills": [
