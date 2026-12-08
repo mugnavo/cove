@@ -48,7 +48,7 @@
     "better-auth": "1.7.30",
     "class-variance-authority": "0.7.1",
     "cn": "0.5.2",
-    "drizzle-orm": "1.0.0-rc.6",
+    "drizzle-orm": "1.0.0-rc.5-ab785fc",
     "evlog": "2.39.0",
     "lucide-react": "1.89.0",
     "postgres": "4.3.0",
