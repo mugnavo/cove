@@ -44,7 +44,7 @@
     "@tanstack/react-router": "1.171.0",
     "@tanstack/react-router-ssr-query": "1.167.3",
     "@tanstack/react-start": "1.170.1",
-    "@varlock/vite-integration": "1.5.6",
+    "@varlock/vite-integration": "1.5.7",
     "better-auth": "1.7.30",
     "class-variance-authority": "0.7.1",
     "cn": "0.5.2",
@@ -55,7 +55,7 @@
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "shadcn": "4.24.1",
-    "varlock": "1.25.0"
+    "varlock": "1.26.0"
   },
   "devDependencies": {
     "@playwright/test": "1.65.2",
