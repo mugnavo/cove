@@ -24,6 +24,8 @@ export default defineConfig({
       NODE_ENV: "production",
       PORT: String(PORT),
       VITE_BASE_URL: baseURL,
+      // Sign in through a mock OAuth provider, so no GitHub or Google app is needed.
+      MOCK_OAUTH: "true",
       // Zero-config fallback for the starter E2E test.
       // Once the project manages E2E secrets through `.env.e2e` or CI,
       // remove these entries and provide the required variables there instead.
