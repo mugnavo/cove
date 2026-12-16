@@ -1,5 +1,5 @@
 import { useMutation } from "@tanstack/react-query";
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, useHydrated } from "@tanstack/react-router";
 import { LoaderCircleIcon } from "lucide-react";
 import { ENV } from "varlock/env";
 
@@ -15,6 +15,7 @@ export const Route = createFileRoute("/_guest/login")({
 });
 
 function LoginForm() {
+  const hydrated = useHydrated();
   const { redirectUrl } = Route.useRouteContext();
 
   const { mutate: emailLoginMutate, isPending } = useMutation({
@@ -60,8 +61,8 @@ function LoginForm() {
         <h1 className="text-2xl font-bold tracking-tight">Welcome back</h1>
         <p className="text-sm text-muted-foreground">Enter your details to access your account.</p>
       </div>
-      <form onSubmit={handleSubmit} aria-busy={isPending}>
-        <div className="flex flex-col gap-6">
+      <form method="post" onSubmit={handleSubmit} aria-busy={isPending}>
+        <fieldset disabled={!hydrated} className="flex flex-col gap-6">
           <DeleteMeDemoAccount />
           <div className="flex flex-col gap-5">
             <div className="grid gap-2">
@@ -94,7 +95,7 @@ function LoginForm() {
             </Button>
           </div>
           <SocialSignInButtons callbackURL={redirectUrl} disabled={isPending} />
-        </div>
+        </fieldset>
       </form>
 
       <div className="text-center text-sm">
