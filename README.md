@@ -112,6 +112,14 @@ The [testing foundation](./.agents/testing.md) uses Vitest and Playwright and is
 - `vpr test watch` runs Vitest in watch mode.
 - `vpr test:e2e` builds the app and runs the Playwright end-to-end tests.
 
+Playwright uses `cove_e2e` on localhost by default and ignores the app’s `DATABASE_URL`.
+To override it, export `E2E_DATABASE_URL` in your shell or CI before running the tests.
+Use a local PostgreSQL URL such as `postgresql://postgres:password@localhost:5432/myapp_e2e`.
+The database name must end in `_e2e`. Query parameters and fragments are unsupported.
+
+The starter smoke test needs no database setup. Before adding tests that access PostgreSQL,
+create the disposable database and apply your migrations with `DATABASE_URL` set to its URL.
+
 ## License
 
 Code in this template is public domain via [Unlicense](./LICENSE). Feel free to remove or replace for your own project.
