@@ -1,5 +1,5 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, Link, useHydrated, useNavigate } from "@tanstack/react-router";
 import { LoaderCircleIcon } from "lucide-react";
 
 import { SocialSignInButtons } from "#/components/sign-in-social-buttons.tsx";
@@ -15,6 +15,7 @@ export const Route = createFileRoute("/_guest/signup")({
 });
 
 function SignupForm() {
+  const hydrated = useHydrated();
   const { redirectUrl } = Route.useRouteContext();
   const queryClient = useQueryClient();
   const navigate = useNavigate();
@@ -78,8 +79,8 @@ function SignupForm() {
         <h1 className="text-2xl font-bold tracking-tight">Create your account</h1>
         <p className="text-sm text-muted-foreground">Start with a few basic details.</p>
       </div>
-      <form onSubmit={handleSubmit} aria-busy={isPending}>
-        <div className="flex flex-col gap-6">
+      <form method="post" onSubmit={handleSubmit} aria-busy={isPending}>
+        <fieldset disabled={!hydrated} className="flex flex-col gap-6">
           <div className="flex flex-col gap-5">
             <div className="grid gap-2">
               <Label htmlFor="name">Name</Label>
@@ -135,7 +136,7 @@ function SignupForm() {
             </Button>
           </div>
           <SocialSignInButtons callbackURL={redirectUrl} disabled={isPending} />
-        </div>
+        </fieldset>
       </form>
 
       <div className="text-center text-sm">
