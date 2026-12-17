@@ -5,6 +5,24 @@ import { defineConfig, devices } from "@playwright/test";
 const PORT = 3100;
 const baseURL = `http://localhost:${PORT}`;
 
+// Never inherit the application's DATABASE_URL. PostgreSQL query parameters can
+// override the host or database, so accept only a plain local connection URL.
+const testDatabase = URL.parse(
+  process.env.E2E_DATABASE_URL ?? "postgresql://postgres:password@localhost:5432/cove_e2e",
+);
+if (
+  !testDatabase ||
+  !["postgres:", "postgresql:"].includes(testDatabase.protocol) ||
+  !["localhost", "127.0.0.1", "[::1]"].includes(testDatabase.hostname) ||
+  !/^\/[a-zA-Z0-9_-]+_e2e$/.test(testDatabase.pathname) ||
+  testDatabase.search ||
+  testDatabase.hash
+) {
+  throw new Error(
+    "E2E_DATABASE_URL must point to a local PostgreSQL database ending in _e2e without query parameters or fragments.",
+  );
+}
+
 export default defineConfig({
   testDir: "./e2e",
   outputDir: ".cache/playwright",
@@ -24,12 +42,8 @@ export default defineConfig({
       NODE_ENV: "production",
       PORT: String(PORT),
       VITE_BASE_URL: baseURL,
-      // Zero-config fallback for the starter E2E test.
-      // Once the project manages E2E secrets through `.env.e2e` or CI,
-      // remove these entries and provide the required variables there instead.
       BETTER_AUTH_SECRET: process.env.BETTER_AUTH_SECRET ?? randomBytes(32).toString("base64url"),
-      DATABASE_URL:
-        process.env.DATABASE_URL ?? "postgresql://postgres:password@localhost:5432/cove_e2e",
+      DATABASE_URL: testDatabase.href,
     },
     url: baseURL,
     reuseExistingServer: false,
