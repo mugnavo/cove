@@ -5,11 +5,11 @@
 TanStack Query is the source of truth for server-owned data. TanStack Router owns params, validated search state, redirects, and route lifecycle.
 
 - Define reusable `queryOptions` factories and use the same options in loaders, `beforeLoad`, components, and cache updates.
-- Include every `queryFn` input in its `queryKey`. Use `loaderDeps` for validated search values that affect a loader, returning only the relevant values.
+- Use `loaderDeps` for validated search values that affect a loader, returning only the relevant values.
 - Default non-critical app data to component hooks: use `useQuery` with local pending/error UI, or `useSuspenseQuery` with a deliberate pending boundary.
 - For nested routes, keep persistent layout UI outside the child pending boundary. Place a content-only `Suspense` boundary around the layout's `<Outlet />`, or define `pendingComponent` on each child route, so child loading does not replace the parent shell.
-- As a narrow performance exception, kick off the primary query for a route in its loader without blocking navigation when the route is likely to be revisited often or directly supports a core, high-value user outcome. Keep secondary and supporting queries in component hooks.
-- Prefer loaders for this warming. Use `beforeLoad` only when there is a concrete reason to begin before matched loaders; never await best-effort warming in `beforeLoad`.
+- As a narrow performance exception, warm a route's primary query in its loader without blocking navigation when the route is visited often or supports a core user outcome, and the latency gain justifies an occasional unused request. Keep secondary queries in component hooks.
+- Prefer loaders for warming, since `beforeLoad` runs serially before them.
 - For the rare case where data is required before rendering, await its query in a loader, then subscribe from the component. Do not read Query-owned data with `useLoaderData`.
 - Loaders and `beforeLoad` may return routing-only values; do not mirror Query-owned server data into Router context or loader data.
 - Keep `defaultPreload: "intent"` to preload route component bundles. Because router preloading may also run loaders and `beforeLoad`, keep non-critical data in component hooks so link intent does not trigger unnecessary data fetching.
@@ -45,32 +45,20 @@ loader: async ({ context }) => {
 },
 ```
 
-Treat non-blocking route warming as a limited performance budget. Use it only when all of these are true:
+The component hook still owns pending, error, and rendered states; a warming failure must not fail navigation.
 
-- There is a strong product reason or usage data suggesting frequent visits, or the route directly supports a core, high-value outcome.
-- The query powers the primary initial view rather than secondary panels, tabs, or speculative follow-up data.
-- Starting the request on preload or navigation is expected to materially improve perceived latency enough to justify an occasional unused request.
-
-The component hook still owns pending, error, and rendered states. A warming failure must not fail navigation; the hook may retry according to its normal policy.
-
-`beforeLoad` is primarily for data that affects routing, such as an auth redirect. If the rare warming exception above must begin there, kick off the query without awaiting it. `beforeLoad` runs serially before matched loaders, while loaders can run in parallel. Follow `src/routes/_auth/route.tsx` for the protected-layout pattern; keep cached user data in Query rather than Router context.
+`beforeLoad` is primarily for data that affects routing, such as an auth redirect. If warming must begin there for a concrete reason, start the query without awaiting it. Follow `src/routes/_auth/route.tsx` for the protected-layout pattern.
 
 Route loaders are isomorphic. Keep database, filesystem, secrets, and other server-only work behind a Start server function, and forward the Query `signal` to it.
 
 ## `queryClient.query`
 
-`queryClient.query` is the imperative, non-reactive API for loaders, `beforeLoad`, and callbacks. Components must use Query hooks to subscribe to cache updates.
+Use `queryClient.query` in loaders, `beforeLoad`, and callbacks; components must use Query hooks to subscribe to cache updates. It replaces the deprecated `fetchQuery`, `prefetchQuery`, and `ensureQueryData`.
 
-It uses the effective `staleTime` as follows:
-
-- Missing cache: fetch and wait.
-- Fresh cache: return cached data.
-- Stale or invalidated cache: fetch and wait.
-- `staleTime: "static"`: return cached data even if invalidated/stale; fetch only when data is missing.
-
-It also applies an options-level `select` before returning.
-
-Await queries required before rendering or routing; their failures reach the route error boundary. For best-effort background work, use `void queryClient.query(options).catch(noop)` because `query` does not swallow errors.
+- It returns fresh cached data, and otherwise fetches and waits, following the effective `staleTime`.
+- With `staleTime: "static"`, it returns any cached data, even if stale or invalidated, and fetches only when data is missing. This replaces `ensureQueryData`.
+- It applies an options-level `select` before returning.
+- It does not swallow errors. Await queries required before rendering or routing so failures reach the route error boundary; for background work, use `void queryClient.query(options).catch(noop)`.
 
 ### Stale While Revalidate
 
@@ -88,16 +76,7 @@ loader: async ({ context }) => {
 },
 ```
 
-Keep `staleTime: "static"` as a call-site override. Putting it in the reusable options would also prevent the second call from revalidating.
-
-This is the `queryClient.query` equivalent of the deprecated `ensureQueryData({ revalidateIfStale: true })` behavior:
-
-| Deprecated call                                            | Replacement                                                       |
-| ---------------------------------------------------------- | ----------------------------------------------------------------- |
-| `fetchQuery(options)`                                      | `query(options)`                                                  |
-| `prefetchQuery(options)`                                   | `query(options).catch(noop)`                                      |
-| `ensureQueryData(options)`                                 | `query({ ...options, staleTime: "static" })`                      |
-| `ensureQueryData({ ...options, revalidateIfStale: true })` | Await a static read, then call `void query(options).catch(noop)`. |
+Keep `staleTime: "static"` as a call-site override. Putting it in the reusable options would also prevent the second call from revalidating. This pattern replaces the deprecated `ensureQueryData({ revalidateIfStale: true })`.
 
 Never use cached route data as a security decision. Authorization and destructive-operation checks belong in the server function or its middleware.
 

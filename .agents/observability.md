@@ -1,15 +1,12 @@
 # Observability
 
-evlog emits one structured wide event per server request. The Nitro module owns request lifecycle logging; application code should add useful domain context to that event instead of scattering unrelated log lines.
-
-Do not add permanent application logs merely as a routine part of implementation work. Add context when it will explain a meaningful business outcome, an actionable failure, or a rare lifecycle event that would otherwise be difficult to diagnose.
+evlog's Nitro module emits one structured wide event per server request. Add domain context to that event instead of separate log lines, and only when it will explain a meaningful business outcome, an actionable failure, or a rare lifecycle event that would otherwise be difficult to diagnose.
 
 ## TanStack Start
 
 - Call `useLogger()` from `src/lib/logger.server.ts` only inside server request work (server functions, server route handlers, or services called by them). Outside a live request event it returns a detached logger whose context is dropped, so logging never fails the work itself.
 - Add context progressively with `log.set({ ... })`. Use stable, queryable field names and nested objects for related fields.
-- A request already produces one Nitro-owned event. Do not add separate `log.info()` milestone events inside it; add the outcome and relevant context to the request logger instead.
-- Do not call `emit()` for request work. Nitro emits the completed wide event after the response finishes.
+- Do not add `log.info()` milestone events or call `emit()` for request work. Nitro emits the completed event after the response finishes.
 - Import `createError` and `parseError` directly from `evlog`. Throw `createError({ message, status, why, fix, link })` for expected failures at server boundaries; its `status` becomes the response status and the event's status. A plain `Error` means an unexpected failure and is recorded as a 500. Use `parseError(error)` where callers need the safe structured fields.
 - When translating a caught error into a user-facing one, pass the original as `cause` in server functions; Start sends only `message` to the client. Server routes answer with the error's JSON, which includes `cause.message`, so put diagnostics there in `internal` instead.
 - Do not catch an unexpected error only to call `log.error()` and rethrow it. Add useful context with `log.set()` and let the global error middleware in `src/start.ts` record the failure once; catch only to recover, translate the error, or add behavior the global handler cannot provide.
@@ -33,7 +30,7 @@ throw createError({
 });
 ```
 
-`nitro.config.ts` registers the Nitro v3 module, and `src/start.ts` installs global middleware that records failed requests and server functions with their real status. It also restores Start's server-function CSRF guard, which a custom `start.ts` otherwise replaces; keep `createCsrfMiddleware` when editing it. Do not add per-function error logging: throw and let that middleware record the failure once. Better Auth turns its own errors into responses, so `onAPIError.onError` in `src/lib/auth/auth.ts` records the unexpected ones.
+`nitro.config.ts` registers the Nitro v3 module, and `src/start.ts` installs global middleware that records failed requests and server functions with their real status. It also restores Start's server-function CSRF guard, which a custom `start.ts` otherwise replaces; keep `createCsrfMiddleware` when editing it. Better Auth turns its own errors into responses, so `onAPIError.onError` in `src/lib/auth/auth.ts` records the unexpected ones.
 
 ### Event fields
 

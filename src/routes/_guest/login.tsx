@@ -32,12 +32,8 @@ function LoginForm() {
               description: error.message || "An error occurred while signing in.",
             });
           },
-          // better-auth seems to trigger a hard navigation on login,
-          // so we don't have to revalidate & navigate ourselves
-          // onSuccess: () => {
-          //   queryClient.removeQueries({ queryKey: authQueryOptions().queryKey });
-          //   navigate({ to: redirectUrl });
-          // },
+          // Better Auth triggers a hard navigation to callbackURL on login,
+          // so we don't need an onSuccess to revalidate & navigate ourselves
         },
       ),
   });

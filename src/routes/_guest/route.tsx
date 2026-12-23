@@ -1,3 +1,4 @@
+import { noop } from "@tanstack/react-query";
 import { createFileRoute, Link, Outlet, redirect } from "@tanstack/react-router";
 import { GalleryVerticalEndIcon } from "lucide-react";
 
@@ -6,15 +7,14 @@ import { authQueryOptions } from "#/lib/auth/queries.ts";
 export const Route = createFileRoute("/_guest")({
   component: RouteComponent,
   beforeLoad: async ({ context }) => {
-    // Redirect path when user is already present,
-    // or after successful login/signup
+    // Where to go if the user is already logged in, or after a successful login/signup
     const REDIRECT_URL = "/app";
 
     const user = await context.queryClient.query({
       ...authQueryOptions(),
       staleTime: "static",
     });
-    void context.queryClient.query(authQueryOptions());
+    void context.queryClient.query(authQueryOptions()).catch(noop);
 
     if (user) {
       throw redirect({

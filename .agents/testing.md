@@ -1,8 +1,6 @@
 # Testing
 
-## Purpose
-
-Tests are a fast validation layer for behavior that is difficult or risky to verify by reading alone. Keep test effort proportional to business risk; there is no coverage target. Prefer a small, high-signal suite, and add tests only when they protect meaningful behavior or reduce credible regression risk. Do not test trivial, impractical, or low-impact paths merely for completeness.
+Keep a small, high-signal suite proportional to business risk. Add tests only when they protect meaningful behavior or reduce credible regression risk; there is no coverage target.
 
 ## What to Test
 
@@ -17,12 +15,12 @@ Usually do not test generated route discovery, routine navigation, static markup
 
 - Test public behavior and meaningful outcomes, not internal call structure.
 - Prefer a few focused happy-path, boundary, failure, and regression cases. Table-driven tests are useful when the same contract has several inputs.
-- Prefer real implementations when they are local, fast, deterministic, and side-effect free. Do not add mocks by default.
-- Do not use snapshots or add tests solely to increase coverage.
+- Prefer real implementations over mocks when they are local, fast, and deterministic.
+- Do not use snapshots.
 
 ## Third-Party Integrations
 
-Default test commands must not call remote third-party services. They may use disposable owned dependencies and provider fakes running on localhost. Exercise owned integration behavior through the real application boundary with representative fixtures or a local fake instead of mocking internal implementation details. Sanitize provider-derived fixtures before committing them; never include secrets, payment details, or personal data.
+Default test commands must not call remote third-party services. They may use disposable owned dependencies and provider fakes running on localhost. Exercise owned integration behavior, such as webhook validation and idempotency, through the real application boundary with representative fixtures or a local fake instead of mocking internal implementation details. Sanitize provider-derived fixtures before committing them; never include secrets, payment details, or personal data.
 
 A small, separately invoked sandbox integration suite may call a provider's official test environment when that proves behavior that cannot be established locally, such as authentication, SDK compatibility, hosted flows, webhook delivery, or provider configuration. Sandbox tests must:
 
@@ -31,8 +29,6 @@ A small, separately invoked sandbox integration suite may call a provider's offi
 - account for rate limits and run serially when shared provider state makes parallel execution unsafe;
 - stay focused on representative compatibility and smoke paths while deterministic state permutations remain local;
 - remain outside routine pull-request checks unless they are demonstrably reliable.
-
-Test application-owned integration behavior locally, including calculations, external event validation and handling (e.g., webhooks and callbacks), lifecycle boundaries, idempotency, and user-visible states. Reserve an external service's official sandbox for the explicit integration path.
 
 ## Local Test Database
 
@@ -51,6 +47,6 @@ Test application-owned integration behavior locally, including calculations, ext
 - `vpx playwright install chromium`: Install the E2E browser once per machine.
 - `vpr test:e2e`: Build the app and run its E2E suite against the built production server.
 
-Playwright must exercise built production output so the E2E path validates the deployable artifact, including production bundling and server/client boundaries. The Playwright configuration owns its build and server lifecycle; do not run a separate build first or reuse a development server. Use a targeted Playwright spec when iterating if the full E2E suite becomes slow.
+Playwright runs against built production output, and its configuration owns the build and server lifecycle; do not run a separate build first or reuse a development server.
 
-Run the narrowest relevant test after changing behavior. Run Playwright whenever a change affects a covered browser journey; it remains separate from the default lint/check loop so unrelated changes stay fast.
+Run the narrowest relevant test after changing behavior. Run Playwright whenever a change affects a covered browser journey.

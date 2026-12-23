@@ -6,19 +6,19 @@
 - Use shadcn CLI (`vpr ui add <component>`) for adding new UI components & primitives.
 - Use `lucide-react` for UI icons (use `Icon` suffix, e.g. `import { Loader2Icon } from "lucide-react"`); for brand icons use `@icons-pack/react-simple-icons` (e.g. `SiGithub`).
 - Keep UI copy user-centered: describe outcomes and next actions concisely without exposing providers, internal states, or implementation details.
-- Don't run a standalone build after every little change. Use `vpr lint` as the baseline and run the narrowest relevant tests described in the testing guidelines; `vpr test:e2e` performs its own production build.
-- For running scripts, use `vpr`, which is a shorthand for `vp run`.
+- Run scripts with `vpr`, shorthand for `vp run`.
+- Validate with `vpr lint`, which includes type checking (no separate `tsc`), plus the narrowest relevant tests. Don't run a standalone build unless investigating build or bundler issues.
+- Use `vpr db` for Drizzle Kit commands (e.g. `vpr db generate` to generate a migration).
+- Formatting already runs automatically on commit via Vite+ pre-commit hooks.
 - Treat `.env.schema` as the environment-variable source of truth. In application code, import `ENV` from `varlock/env` instead of reading `process.env` directly. Never read local env files; validate safely with `vp exec varlock load --agent`.
 
 ## Code style
 
-- Prefer straightforward solutions for current requirements. Introduce abstractions, generic utilities, extensibility, or architectural layers only when there is a concrete need.
-- Keep the main control flow easy to follow. Avoid wrapper layers that merely rename or forward calls and fragmentation that creates unnecessary jumps between files or functions.
-- Extract helpers only when they meaningfully improve readability, reuse, or testability.
-- Keep types simple and close to where they are used. Prefer inference and avoid type gymnastics unless necessary.
-- Be robust at system boundaries such as user input, auth, external APIs, and persistence. Within trusted boundaries, rely on established invariants instead of guarding against hypothetical states.
-- Handle edge cases in proportion to their likelihood and impact. Avoid adding complexity for contrived, extremely unlikely, low-impact scenarios outside normal supported use, while preserving applicable security and data-integrity requirements.
-- Add concise comments only for non-obvious intent, unusual edge cases, and important constraints. Briefly explain why, not what.
+- Build the simplest thing that meets the current requirement. Add abstractions, helpers, or layers only for a concrete need, never just to rename or forward calls.
+- Validate at system boundaries such as user input, auth, external APIs, and persistence. Inside them, trust established invariants instead of guarding against hypothetical states.
+- Handle edge cases in proportion to their likelihood and impact, without compromising security or data integrity.
+- Infer types from their source (Drizzle schema, validation schema, function return type) instead of duplicating shapes. When a type is wrong, fix the source; avoid silencing errors with `as`.
+- Default to no comments. Write one only for a non-obvious constraint, external quirk, or invariant the code can't show, and keep it to a line or two.
 
 ## Topic-specific Guidelines
 
@@ -27,8 +27,6 @@
 - [Database conventions](.agents/database.md) - Drizzle column types and generated Better Auth schema ownership
 - [Observability](.agents/observability.md) - evlog request context, structured errors, and safe event logging for server-side features
 - [Testing](.agents/testing.md) - What to test, Vitest/Playwright boundaries, commands
-- [TypeScript conventions](.agents/typescript.md) - Casting rules, prefer type inference
-- [Workflow](.agents/workflow.md) - Workflow commands, validation approach
 
 <!-- intent-skills:start -->
 
