@@ -4,9 +4,6 @@
 
 A minimal starter stack for 🏝️ TanStack Start. [→ Preview here](https://cove.mugnavo.com/)
 
-> [!NOTE]
-> [TanStarter is now Cove Stack.](https://github.com/mugnavo/cove/issues/96)
-
 ```bash
 pnpm create cove
 ```
@@ -76,12 +73,6 @@ In application code, `import { ENV } from "varlock/env"` instead of reading `pro
 The [vite config](./vite.config.ts) is configured to use Nitro by default, which supports many [deployment presets](https://nitro.build/deploy) like Netlify, Vercel, Node.js, and more.
 
 Refer to the [TanStack Start hosting docs](https://tanstack.com/start/latest/docs/framework/react/guide/hosting) for more information.
-
-## Issue watchlist
-
-- [Devtools releases](https://github.com/TanStack/devtools/releases) - TanStack Devtools is in alpha and may still have breaking changes.
-- [Nitro v3 RC](https://nitro.build/blog/v3-rc) - The template is configured with Nitro v3 RC by default.
-- [Drizzle ORM v1 RC](https://orm.drizzle.team/docs/relations-v1-v2) - Drizzle ORM v1 is in RC with relations v2.
 
 ## Goodies
 
