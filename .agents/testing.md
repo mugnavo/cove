@@ -38,7 +38,7 @@ Test application-owned integration behavior locally, including calculations, ext
 
 - Prefer the PostgreSQL service declared in `docker-compose.yml` over a system PostgreSQL installation. Confirm the underlying Docker or Podman engine works; a Compose wrapper alone is not sufficient.
 - For finite integration or E2E runs, start only the PostgreSQL service. Check whether it was already running, and stop it afterward only if the current testing session started it.
-- Playwright uses the local `cove_e2e` database and ignores the app's `DATABASE_URL`. Set `E2E_DATABASE_URL` to override it.
+- Playwright uses a separate local `<database-name>_e2e` database and ignores the app's `DATABASE_URL`. Set `E2E_DATABASE_URL` to override it.
 - When Playwright targets a different database from the Compose default, create it once inside the container using the configured database user, then apply existing migrations with the test `DATABASE_URL` before running tests.
 - Fall back to system PostgreSQL only when no usable Compose engine or database service is available.
 
