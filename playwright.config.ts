@@ -28,8 +28,9 @@ export default defineConfig({
       // Once the project manages E2E secrets through `.env.e2e` or CI,
       // remove these entries and provide the required variables there instead.
       BETTER_AUTH_SECRET: process.env.BETTER_AUTH_SECRET ?? randomBytes(32).toString("base64url"),
+      // Don't inherit DATABASE_URL: E2E tests may write data.
       DATABASE_URL:
-        process.env.DATABASE_URL ?? "postgresql://postgres:password@localhost:5432/cove_e2e",
+        process.env.E2E_DATABASE_URL ?? "postgresql://postgres:password@localhost:5432/cove_e2e",
     },
     url: baseURL,
     reuseExistingServer: false,
