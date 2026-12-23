@@ -90,7 +90,7 @@ function Label({ children }: { children: React.ReactNode }) {
 
 function Hero() {
   return (
-    <section className="grid border-t border-foreground/10 lg:grid-cols-[1.15fr_1fr]">
+    <section className="grid grid-cols-1 border-t border-foreground/10 lg:grid-cols-[1.15fr_1fr]">
       <div className="flex flex-col justify-between gap-14 p-6 py-14 sm:p-10 md:py-16">
         <div>
           <a
@@ -137,17 +137,19 @@ function CommandCopy() {
   };
 
   return (
-    <div className="flex h-12 w-fit items-center gap-4 bg-(--gold) pr-1.5 pl-4 font-mono text-sm text-black selection:bg-black! selection:text-(--gold)!">
-      <span>
-        <span className="mr-3 opacity-45 select-none">$</span>
+    <div className="flex h-12 w-fit max-w-full items-stretch border border-(--gold) bg-(--gold)/10 text-sm">
+      <code className="flex min-w-0 items-center gap-2 overflow-x-auto px-3 font-mono whitespace-nowrap sm:gap-3 sm:px-4">
+        <span aria-hidden="true" className="text-muted-foreground select-none">
+          $
+        </span>
         <span className="select-all">{CREATE_COMMAND}</span>
-      </span>
+      </code>
       <button
         type="button"
         onClick={copy}
-        aria-label="Copy command"
+        aria-label={isCopied ? "Copied command" : "Copy command"}
         title="Copy command"
-        className="grid size-9 place-items-center transition-colors hover:bg-black/10"
+        className="grid w-12 shrink-0 cursor-pointer place-items-center bg-(--gold) text-black outline-offset-2 outline-foreground transition-colors hover:bg-(--gold)/85 focus-visible:outline-2"
       >
         {isCopied ? <CheckIcon className="size-4" /> : <CopyIcon className="size-4" />}
       </button>
@@ -461,7 +463,7 @@ function Cleanup() {
 
 function Closing() {
   return (
-    <section className="grid gap-10 border-t border-foreground/10 p-6 py-20 sm:p-10 md:py-28 lg:grid-cols-[1fr_auto] lg:items-end lg:gap-16">
+    <section className="grid grid-cols-1 gap-10 border-t border-foreground/10 p-6 py-20 sm:p-10 md:py-28 lg:grid-cols-[1fr_auto] lg:items-end lg:gap-16">
       <p className="max-w-[12ch] text-[clamp(2.25rem,5vw,4.5rem)] leading-none font-light tracking-[-0.055em]">
         Clone it. Delete what you don't need.
       </p>
