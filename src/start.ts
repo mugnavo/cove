@@ -1,10 +1,10 @@
 import { createCsrfMiddleware, createMiddleware, createStart } from "@tanstack/react-start";
-import { getRequest, getResponseStatus, setResponseStatus } from "@tanstack/react-start/server";
-import { EvlogError } from "evlog";
+import { getRequest, setResponseStatus } from "@tanstack/react-start/server";
+import { APIError } from "better-auth/api";
+import { EvlogError, parseError } from "evlog";
 import { evlogErrorHandler } from "evlog/nitro/v3";
 
 import { isResponseStarted, markResponseStarted, useLogger } from "#/lib/logger.server.ts";
-import { serverFnErrorStatus } from "#/lib/server-fn-error-status.ts";
 
 // Start turns thrown errors into responses before Nitro's error hook sees them, so record them
 // here. Redirects and notFound() are not Error instances and pass through untouched.
@@ -49,7 +49,9 @@ const serverFnLogging = createMiddleware({ type: "function" }).server(
         } else {
           log.error(error, { serverFn: serverFnMeta.name });
           // Start otherwise answers RPC failures with 200; this also gives SSR its 401/403/404.
-          setResponseStatus(serverFnErrorStatus(error, getResponseStatus()));
+          setResponseStatus(
+            error instanceof APIError ? error.statusCode : parseError(error).status,
+          );
         }
       }
       throw error;
