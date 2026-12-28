@@ -37,9 +37,9 @@
   "dependencies": {
     "@base-ui/react": "1.10.0",
     "@better-auth/drizzle-adapter": "1.7.32",
-    "@fontsource-variable/inter": "5.3.2",
+    "@fontsource-variable/inter": "6.0.1",
     "@icons-pack/react-simple-icons": "13.16.0",
-    "@tanstack/react-query": "5.108.9",
+    "@tanstack/react-query": "5.109.0",
     "@tanstack/react-router": "1.172.1",
     "@tanstack/react-router-ssr-query": "1.167.4",
     "@tanstack/react-start": "1.170.3",
@@ -50,7 +50,7 @@
     "drizzle-orm": "1.0.0-rc.6",
     "evlog": "2.41.0",
     "lucide-react": "1.96.0",
-    "postgres": "4.3.0",
+    "postgres": "4.4.0",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "shadcn": "4.24.1",
@@ -61,11 +61,11 @@
     "@tailwindcss/vite": "4.3.5",
     "@tanstack/devtools-a11y": "0.4.1",
     "@tanstack/devtools-vite": "0.8.8",
-    "@tanstack/eslint-plugin-query": "5.108.9",
+    "@tanstack/eslint-plugin-query": "5.109.0",
     "@tanstack/eslint-plugin-router": "1.163.1",
     "@tanstack/intent": "0.5.7",
     "@tanstack/react-devtools": "0.10.17",
-    "@tanstack/react-query-devtools": "5.108.9",
+    "@tanstack/react-query-devtools": "5.109.0",
     "@tanstack/react-router-devtools": "1.167.7",
     "@types/node": "26.6.12",
     "@types/react": "19.3.4",
@@ -83,7 +83,7 @@
   "engines": {
     "node": ">=26"
   },
-  "packageManager": "pnpm@12.30.1",
+  "packageManager": "pnpm@12.31.0",
   "generator": "create-cove",
   "intent": {
     "skills": [
