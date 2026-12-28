@@ -20,21 +20,19 @@ function SignInSocialButton(props: SocialLoginButtonProps) {
       : props.provider.charAt(0).toUpperCase() + props.provider.slice(1);
 
   const mutation = useMutation({
-    mutationFn: async () =>
-      await authClient.signIn.social(
-        {
-          provider: props.provider,
-          callbackURL: props.callbackURL,
-        },
-        {
-          onError: ({ error }) => {
-            toast.add({
-              type: "error",
-              description: error.message || `An error occurred during ${providerLabel} sign-in.`,
-            });
-          },
-        },
-      ),
+    mutationFn: async () => {
+      const { error } = await authClient.signIn.social({
+        provider: props.provider,
+        callbackURL: props.callbackURL,
+      });
+      if (error) throw new Error(error.message);
+    },
+    onError: (error) => {
+      toast.add({
+        type: "error",
+        description: error.message || `An error occurred during ${providerLabel} sign-in.`,
+      });
+    },
   });
 
   return (
