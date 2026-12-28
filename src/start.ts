@@ -1,5 +1,6 @@
 import { createCsrfMiddleware, createMiddleware, createStart } from "@tanstack/react-start";
 import { getRequest, setResponseStatus } from "@tanstack/react-start/server";
+import { APIError } from "better-auth/api";
 import { EvlogError, parseError } from "evlog";
 import { evlogErrorHandler } from "evlog/nitro/v3";
 
@@ -48,7 +49,9 @@ const serverFnLogging = createMiddleware({ type: "function" }).server(
         } else {
           log.error(error, { serverFn: serverFnMeta.name });
           // Start otherwise answers RPC failures with 200; this also gives SSR its 401/403/404.
-          setResponseStatus(parseError(error).status);
+          setResponseStatus(
+            error instanceof APIError ? error.statusCode : parseError(error).status,
+          );
         }
       }
       throw error;
